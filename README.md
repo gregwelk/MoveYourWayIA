@@ -129,3 +129,9 @@ Open `index.html` in a text editor. VS Code is free and works well. Use Find (Ct
 ## Contacts
 
 Community Connections for Public Health, Iowa State University: https://ccph.iastate.edu
+
+## Ambassador outreach guides (added December 3, 2026)
+
+The five setting handouts on the Ambassadors page (`/ambassadors/#setting-1` to `#setting-5`) live in `ambassadors/files/setting-0N-<setting>.pdf`.
+Their source files (Word + PDF) and the `Iowa Ambassador Strategies 00 - Overview` are in Google Drive: **MoveYourWayIA > Iowa - Ambassador Strategies**.
+To update a handout: edit the Word file there, save it as PDF, and replace the matching PDF in `ambassadors/files/` (keep the same file name).
