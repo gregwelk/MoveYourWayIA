@@ -2,21 +2,28 @@ name: Update pledge map
 
 # Keeps data/pledge-counts.csv (the tracker map's county totals) up to date.
 # - repository_dispatch "pledge": sent by the Power Automate flow for each new pledge, with the county.
+# - repository_dispatch "org-pledge": sent by the organization pledge flow, with the county (counted separately).
 # - push to data/pledge-log.csv: a full resync uploaded from update-map.html.
 # - schedule: once a day, so "New in last 30 days" stays correct.
 # - workflow_dispatch: run by hand from the Actions tab (optionally adding one pledge).
 on:
   repository_dispatch:
-    types: [pledge]
+    types: [pledge, org-pledge]
   workflow_dispatch:
     inputs:
       county:
         description: "County to add one pledge for (leave blank to only recalculate)"
         required: false
         default: ""
+      kind:
+        description: "Type of pledge to add"
+        required: false
+        default: "individual"
+        type: choice
+        options: [individual, org]
   push:
     branches: [main]
-    paths: ["data/pledge-log.csv"]
+    paths: ["data/pledge-log.csv", "data/org-pledge-log.csv"]
   schedule:
     - cron: "17 11 * * *"
 
@@ -35,6 +42,7 @@ jobs:
       - name: Update county totals
         env:
           COUNTY: ${{ inputs.county }}
+          KIND: ${{ github.event.action == 'org-pledge' && 'org' || inputs.kind || 'individual' }}
           PAYLOAD: ${{ toJSON(github.event.client_payload) }}
           TZ: America/Chicago
         run: |
@@ -48,8 +56,8 @@ jobs:
           for attempt in 1 2 3 4 5 6 7 8; do
             git fetch -q origin main
             git reset -q --hard origin/main
-            python3 .github/scripts/update_pledge_counts.py --add "$COUNTY" --payload "$PAYLOAD" --date "$today"
-            git add data/pledge-log.csv data/pledge-counts.csv
+            python3 .github/scripts/update_pledge_counts.py --kind "$KIND" --add "$COUNTY" --payload "$PAYLOAD" --date "$today"
+            git add data/pledge-log.csv data/org-pledge-log.csv data/pledge-counts.csv
             if git diff --cached --quiet; then
               echo "Totals are already up to date."
               exit 0
