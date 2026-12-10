@@ -33,7 +33,11 @@
   /* header */
   header.top{padding:22px 0 8px}
   header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-  header.top img{height:120px;width:auto}
+  header.back{margin-left:auto}
+.hero{display:flow-root}
+.hero-logo{float:right;width:200px;margin:0 0 12px 28px;padding:8px;background:#fff;border-radius:14px;line-height:0}
+.hero-logo img{display:block;width:100%;height:auto}
+@media (max-width:600px){.hero-logo{width:112px;margin:0 0 8px 14px;padding:5px;border-radius:10px}}
   .back{font-size:.92rem;text-decoration:none;font-weight:600}
   .back:hover{text-decoration:underline}
 
@@ -127,7 +131,6 @@
 
 <header class="top">
   <div class="wrap">
-    <a href="/"><img src="assets/moveyourwayia-logo.jpg" width="120" height="120" alt="Move Your Way Iowa: The Movement to Move Iowa"></a>
     <a class="back" href="/#badge-up">← Back to Badge Up</a>
   </div>
 </header>
@@ -135,6 +138,7 @@
 <main class="wrap">
 
   <div class="hero">
+    <a class="hero-logo" href="/"><img src="../assets/logos/moveyourwayia-logo-official-white.png" width="600" height="669" alt="Move Your Way Iowa: The Movement to Move Iowa"></a>
     <p class="eyebrow">Ambassador · Impact Options</p>
     <h1>Help organizations make movement routine</h1>
     <p>Ambassadors partner with the places where Iowans learn, work, worship and gather, and they help their county run its own programming on GivePulse. You won’t do it alone: our team provides training, templates and support.</p>
