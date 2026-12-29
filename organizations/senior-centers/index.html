@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Senior Centers · Organization Info · MoveYourWay Iowa</title>
+<meta name="description" content="Help members stay active and connected: pledge wall, fact sheets, programming and a downloadable guide from Move Your Way Iowa.">
+<!-- Hidden page: reachable by link from /#organizations, not listed in menus or search. Built by build_org_pages.py -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--c1:#F5CE4A;--c2:#F38629;--c3:#E94A5C;--c4:#1EB2A6;--c5:#C2D643;--green:#0B5A4C;--green-2:#0B6E5C;--pale:#EEF6E6;--ink:#1f2a27;--muted:#5b6b66;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.55}
+a{color:var(--green-2)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.top{padding:22px 0 8px}
+.back{font-size:.92rem;text-decoration:none;font-weight:600}
+.back:hover{text-decoration:underline}
+.hero{display:flow-root;background:var(--green);color:#fff;border-radius:var(--radius);padding:34px 30px;margin:14px 0 26px}
+.hero-logo{float:right;width:200px;margin:0 0 12px 28px;padding:8px;background:#fff;border-radius:14px;line-height:0}
+.hero-logo img{display:block;width:100%;height:auto}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;font-weight:700;color:var(--c5);margin:0 0 6px}
+.hero h1{margin:0 0 10px;font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15}
+.hero p{margin:0;max-width:720px;font-size:1.05rem;opacity:.95}
+.levels{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:0 0 34px}
+.level{border-radius:14px;padding:12px 10px;background:#f6f8f7;border:2px solid transparent;text-decoration:none;color:var(--green);font-weight:700;font-size:.95rem;display:flex;align-items:center;gap:8px;justify-content:center;text-align:center}
+.level svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.level:hover{background:var(--pale)}
+.level.current{background:var(--pale);border-color:var(--green)}
+h2{color:var(--green);font-size:1.5rem;margin:0 0 12px}
+section{margin:0 0 40px}
+.hint{color:var(--muted);font-size:.92rem;margin:-4px 0 14px}
+.sample{margin:0}
+.sample img{display:block;width:100%;height:auto;border-radius:var(--radius);border:1px solid #e3e9e6}
+.sample figcaption{font-size:.82rem;color:var(--muted);text-align:center;margin-top:6px}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.role{background:var(--pale);border-radius:14px;padding:16px;border-top:5px solid var(--c4)}
+.role:nth-child(3n+2){border-top-color:var(--c2)}
+.role:nth-child(3n){border-top-color:var(--c3)}
+.role h3{margin:0 0 6px;font-size:1.02rem;color:var(--green)}
+.role p{margin:0;font-size:.93rem}
+.ways{display:grid;gap:14px}
+.way{border:2px solid var(--col);border-radius:var(--radius);padding:18px 20px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:start}
+.way .n{grid-row:span 3;width:38px;height:38px;border-radius:50%;background:var(--col);color:var(--ink);font-weight:700;display:grid;place-items:center}
+.way h3{margin:4px 0 0;color:var(--green);font-size:1.15rem}
+.way p{margin:0;font-size:.95rem}
+.way .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:700;text-decoration:none;font-size:.95rem}
+.btn.primary{background:var(--green);color:#fff}
+.btn.primary:hover{background:var(--green-2)}
+.btn.ghost{border:2px solid var(--green);color:var(--green);padding:9px 16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px 30px;margin-top:22px}
+.two h3{margin:0 0 6px;color:var(--green);font-size:1.05rem}
+.two ul{margin:0;padding-left:20px;font-size:.95rem}
+.two li{margin:3px 0}
+.tools{background:var(--green);color:#fff;border-radius:var(--radius);padding:26px}
+.tools h2{color:#fff}
+.tools .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.tool{background:#fff;color:var(--ink);border-radius:12px;padding:14px}
+.tool h3{margin:0 0 4px;font-size:1rem;color:var(--green)}
+.tool p{margin:0;font-size:.9rem}
+.extra{background:var(--pale);border-radius:var(--radius);padding:22px 26px}
+.extra h3{margin:0 0 6px;color:var(--green);font-size:1.15rem}
+.extra p{margin:0;font-size:.95rem}
+.cta{background:var(--c1);border-radius:var(--radius);padding:24px 26px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.cta h3{margin:0 0 4px;color:var(--green)}
+.cta p{margin:0;font-size:.93rem;max-width:520px}
+.cta .btns,.download .btns{display:flex;flex-wrap:wrap;gap:8px}
+.download{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--pale);border-radius:var(--radius);padding:22px 26px}
+.download h3{margin:0 0 4px;color:var(--green)}
+.download p{margin:0;font-size:.93rem;color:var(--muted);max-width:520px}
+footer{border-top:1px solid #e3e9e6;margin-top:30px;padding:20px 0 34px;font-size:.8rem;color:var(--muted)}
+a:focus-visible{outline:3px solid var(--c2);outline-offset:2px}
+@media (max-width:820px){.levels{grid-template-columns:repeat(2,1fr)}.roles,.two{grid-template-columns:1fr}}
+@media (max-width:600px){.hero-logo{width:112px;margin:0 0 8px 14px;padding:5px;border-radius:10px}.hero{padding:24px 20px}.way{grid-template-columns:1fr}.way .n{grid-row:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="back" href="/#organizations">← Back to Organization Info</a></div></header>
+<main class="wrap">
+  <div class="hero">
+    <a class="hero-logo" href="/"><img src="../../assets/logos/moveyourwayia-logo-official-white.png" width="600" height="669" alt="Move Your Way Iowa: The Movement to Move Iowa"></a>
+    <p class="eyebrow">Senior center and senior living guide · Organization Info</p>
+    <h1>Help members stay active and connected</h1>
+    <p>You already bring people together. Here’s how to add movement they’ll enjoy. Start with a pledge wall, then add what fits your center.</p>
+    <p style="margin-top:16px"><a class="btn" style="background:var(--c1);color:var(--green)" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=mthHA3QB002t6zM5yJw19dqVY5Sge41DtQjFhopqKpBUQlVPQUNaT05SNlU1UzRIUTlIMkhBT1BHTi4u" target="_blank" rel="noopener">Pledge as an Organization</a></p>
+  </div>
+
+  <nav class="levels" aria-label="Organization types"><a class="level" href="/organizations/schools/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 5l9 5-9 5z"/><path d="M7 12v4c0 1.5 2.5 3 5 3s5-1.5 5-3v-4"/></svg>Schools</a><a class="level" href="/organizations/worksites/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M4 13h16"/></svg>Worksites</a><a class="level" href="/organizations/congregations/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Congregations</a><a class="level" href="/organizations/libraries/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-1h5v16H6a2 2 0 0 0-2 1zM20 5a2 2 0 0 0-2-1h-5v16h5a2 2 0 0 1 2 1z"/></svg>Libraries</a><a class="level current" href="/organizations/senior-centers/" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Senior Centers</a></nav>
+
+  <section>
+    <h2>Why it matters for your members</h2>
+    <div class="roles"><div class="role"><h3>Independence</h3><p>Moving more makes everyday tasks easier.</p></div><div class="role"><h3>Comfort</h3><p>Activity can ease pain, and every pace is welcome.</p></div><div class="role"><h3>Connection</h3><p>Moving with others is more fun.</p></div></div>
+  </section>
+
+  <section>
+    <h2>A sample pledge wall for senior centers</h2>
+    <figure class="sample"><img src="../../pledge-wall/images/pledge-wall-senior-center-800.webp" width="800" height="467" alt="Sample pledge wall: a What's Your Move poster surrounded by pledge cards written for senior centers."><figcaption>Sample pledge wall with example pledges.</figcaption></figure>
+  </section>
+
+  <section>
+    <h2>Quick ways to engage</h2>
+    <div class="ways">
+      <div class="way" style="--col:var(--c1)"><span class="n">1</span><h3>Host a Pledge Wall</h3><p>Put a wall by the dining room or front desk and invite members to share how they like to move. We’ll send a custom poster and pledge cards, ready to print.</p><div class="btns"><a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLSf2mZ9q-MQrrk99EWl32o25UVBCSiUHj2QP6KZQ_YBnYt1yFA/viewform" target="_blank" rel="noopener">Request your free kit</a><a class="btn ghost" href="../../pledge-wall/pledge-wall-host-guide.pdf" target="_blank" rel="noopener">Host guide (PDF)</a></div></div>
+      <div class="way" style="--col:var(--c2)"><span class="n">2</span><h3>Share Fact Sheets</h3><p>Share them at meals, classes or the front desk. One covers how staying active makes daily life easier. The other has ideas to build strength and balance.</p><div class="btns"><a class="btn primary" href="/movers/files/fact-sheet-07.pdf" target="_blank" rel="noopener">Older adults</a><a class="btn ghost" href="/movers/files/fact-sheet-08.pdf" target="_blank" rel="noopener">Fall prevention</a></div></div>
+      <div class="way" style="--col:var(--c3)"><span class="n">3</span><h3>Promote Programming</h3><p>Walk With Ease is a free 6‑week program members can start any time. It’s online and self‑paced. Personalized health coaching for arthritis care is available on request.</p><div class="btns"><a class="btn primary" href="https://www.walkwitheaseisu.org/wwe-self-directed.html" target="_blank" rel="noopener">Explore Walk With Ease</a><a class="btn ghost" href="https://app.smartsheet.com/b/form/db99900d204c47e8ae834320f893b268" target="_blank" rel="noopener">Sign up</a></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Bring movement to your center, all year</h2>
+    <p class="hint">The first three are the Walk With Ease formats. Choose the one that fits.</p><div class="roles"><div class="role"><h3>Self-Directed</h3><p>Free and online, open all year. Best for members who like to go on their own.</p></div><div class="role"><h3>Hybrid</h3><p>The online program plus one group meeting a week with a trained leader.</p></div><div class="role"><h3>Group</h3><p>In person with a trained leader, 2 or 3 days a week for 6 to 9 weeks.</p></div><div class="role"><h3>Before lunch</h3><p>Lead five minutes of gentle stretches.</p></div><div class="role"><h3>Walking club</h3><p>Use a hallway, gym or mall in bad weather.</p></div><div class="role"><h3>Share stories</h3><p>Feature a member’s favorite way to move.</p></div></div>
+    <div class="two"><div><h3>Make it comfortable</h3><ul><li>Welcome walkers, canes and wheelchairs.</li><li>Use a flat route with places to rest.</li><li>Print materials in large type.</li><li>Encourage people to ask their doctor about any health concerns.</li></ul></div><div><h3>Let us help you promote it</h3><ul><li>Ask for flyers with your center’s name.</li><li>Use our newsletter and social media posts.</li><li>Invite your Area Agency on Aging to share it with other sites.</li><li>Invite family members and caregivers too.</li></ul></div></div>
+  </section>
+
+  <section>
+    <div class="tools"><h2>Free tools for your center</h2><div class="grid"><div class="tool"><h3>Walk With Ease resources</h3><p>Find programs and support for older adults at <a href="https://www.walkwitheaseisu.org/" target="_blank" rel="noopener">WalkWithEaseISU.org</a>.</p></div><div class="tool"><h3>Posters and videos</h3><p>Print Move Your Way <a href="https://odphp.health.gov/our-work/nutrition-physical-activity/move-your-way-community-resources/campaign-materials/materials-older-adults" target="_blank" rel="noopener">materials for older adults</a>.</p></div><div class="tool"><h3>Online pledges</h3><p><a href="https://forms.cloud.microsoft/r/CssxVd3um3" target="_blank" rel="noopener">Pledge online</a> to put your county on the map.</p></div></div></div>
+  </section>
+
+  <section>
+    <div class="extra"><h3>Become a trained Walk With Ease leader</h3><p><a href="https://app.smartsheet.com/b/form/b39f52fd4af746049fa27e5223792738" target="_blank" rel="noopener">Leader training</a> is free for staff and volunteers who plan to lead a hybrid or group program, with ongoing support. Leading the in-person group program also requires CPR certification. That cost isn’t covered, but we can help you find a class.</p></div>
+  </section>
+
+  <section>
+    <div class="download"><div><h3>Take it with you</h3><p>A two-page PDF with everything on this page, ready to print or share.</p></div><div class="btns"><a class="btn primary" href="../files/senior-center-guide.pdf" target="_blank" rel="noopener">Download the Senior Center guide (PDF)</a></div></div>
+  </section>
+
+  <section>
+    <div class="cta"><div><h3>Ready to enroll your organization?</h3><p>Pledge as an organization to count on the statewide map. Have questions? Check with our team.</p></div>
+      <div class="btns"><a class="btn primary" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=mthHA3QB002t6zM5yJw19dqVY5Sge41DtQjFhopqKpBUQlVPQUNaT05SNlU1UzRIUTlIMkhBT1BHTi4u" target="_blank" rel="noopener">Pledge as an Organization</a><a class="btn ghost" href="https://app.smartsheet.com/b/form/01a18d860faa76158645570ff987719d" target="_blank" rel="noopener">Check with Our Team</a></div></div>
+  </section>
+</main>
+<footer><div class="wrap">
+  <p>MoveYourWayIA is the awareness campaign of the Iowa Physical Activity Plan, coordinated through the Active Living Workgroup of Healthy Iowans. Walk With Ease was developed by the Arthritis Foundation. Move Your Way® and the Move Your Way logo are registered service marks of the U.S. Department of Health and Human Services. Used with permission.</p>
+  <p>Questions: <a href="mailto:moveyourway@iastate.edu">moveyourway@iastate.edu</a></p>
+</div></footer>
+</body>
+</html>
