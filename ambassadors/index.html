@@ -106,6 +106,24 @@
   .btn.primary{background:var(--green);color:#fff}
   .btn.primary:hover{background:var(--green-2)}
   .btn.ghost{border:2px solid var(--green);color:var(--green);margin-left:8px}
+  .tools{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;align-items:center;background:var(--pale);border-radius:14px;padding:18px;margin:4px 0 16px}
+  .tools img{display:block;width:100%;height:auto;border-radius:10px}
+  .tools h4,.wall h3{margin:0 0 6px;color:var(--green);font-size:1.15rem}
+  .tools p{margin:0 0 12px}
+  .btns{display:flex;flex-wrap:wrap;gap:10px}
+  .btns .btn.ghost{margin-left:0}
+  button.btn{font-family:inherit;border:0;cursor:pointer}
+  .btn:focus-visible{outline:3px solid var(--c2);outline-offset:2px}
+  .mail{border:2px solid #cfdcd5;border-radius:14px;padding:4px 18px;margin:0 0 16px}
+  .mail summary{cursor:pointer;font-weight:700;color:var(--green);padding:10px 0}
+  .mail .body{border-top:1px solid #cfdcd5;padding-top:12px;font-size:.95rem;overflow-wrap:anywhere}
+  .mail li{margin:4px 0}
+  .copied{margin:10px 0 0!important;font-weight:600;font-size:.92rem;color:var(--green)}
+  .copied:empty{display:none}
+  .wall{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:26px;align-items:center;background:var(--pale);border-radius:var(--radius);padding:24px;margin-top:26px}
+  .wall img{display:block;width:100%;height:auto;border-radius:12px}
+  .wall p{margin:0 0 14px}
+  @media (max-width:760px){.tools,.wall{grid-template-columns:1fr}}
   .close{float:right;background:none;border:0;font-size:1.4rem;cursor:pointer;color:var(--muted)}
 
   /* GivePulse */
@@ -166,10 +184,18 @@
 
   <section>
     <h2><span class="num">2</span>Five priority settings</h2>
-    <p class="lead">Ambassadors partner with schools, worksites, congregations, libraries and senior centers to make movement visible and routine, using a customized Organizational Outreach Guide for each setting. The guides are shared after Ambassador Training.</p>
-    <p class="hint">Tap a circle to see why the setting matters and a few first ideas.</p>
+    <p class="lead">Ambassadors partner with schools, worksites, congregations, libraries and senior centers to make movement visible and routine, starting with an easy first step. Each setting has a two-page guide to share with the organization, plus outreach tips and a ready-to-send email for you.</p>
+    <p class="hint">Tap a circle to get the organization guide, copy the email and see a few first ideas.</p>
     <div class="sectors" id="sectors" role="list"></div>
     <div class="detail" id="detail" aria-live="polite"></div>
+    <div class="wall">
+      <a href="/pledge-wall/pledge-wall-host-guide.pdf" target="_blank" rel="noopener"><img src="/pledge-wall/images/pledge-wall-general-800.webp" width="800" height="467" loading="lazy" alt="Sample pledge wall: a What’s Your Move poster surrounded by handwritten pledge cards. Opens the Pledge Wall Host Guide."></a>
+      <div>
+        <h3>Start with an easy ask: a Pledge Wall</h3>
+        <p>People write down one way they’ll get active this week and post it for everyone to see. The organization gets a free custom poster and pledge cards, ready to print.</p>
+        <div class="btns"><a class="btn primary" href="/pledge-wall/pledge-wall-host-guide.pdf" target="_blank" rel="noopener">Get the Host Guide (PDF)</a><a class="btn ghost" href="https://docs.google.com/forms/d/e/1FAIpQLSf2mZ9q-MQrrk99EWl32o25UVBCSiUHj2QP6KZQ_YBnYt1yFA/viewform" target="_blank" rel="noopener">Request a free kit</a></div>
+      </div>
+    </div>
   </section>
 
   <section>
@@ -204,7 +230,7 @@
     <div class="download">
       <div>
         <h3>Download the Ambassador Outreach overview</h3>
-        <p>A two-page PDF with both Ambassador paths, the five settings and how to lead GivePulse locally.</p>
+        <p>A two-page PDF with the Pledge Wall idea, links to all five organization guides and how to lead GivePulse locally.</p>
       </div>
       <a class="btn primary" href="files/ambassador-outreach-overview.pdf" download>Download PDF</a>
     </div>
@@ -228,11 +254,50 @@ document.querySelectorAll('[data-train]').forEach(a=>a.href=TRAINING_LINK);
 /* ===== EDIT HERE: the 5 settings. "file" is the outreach guide PDF in the files/ folder
    (source Word + PDF: Google Drive > MoveYourWayIA > Iowa - Ambassador Strategies). ===== */
 const SECTORS = [
-  {"name": "Schools", "file": "files/setting-01-schools.pdf", "who": "Principal, PE teacher, school nurse, wellness committee, PTO", "intro": "Schools reach nearly every young Iowan, every day, along with their families and staff. When movement is built into the school day, children learn active habits that last a lifetime, and the whole school community feels the benefit.", "ideas": ["Movement breaks", "Pledge board", "Family walk night", "Stair and hallway signs"], "icon": "school"},
-  {"name": "Worksites", "file": "files/setting-02-worksites.pdf", "who": "HR or wellness lead, supervisors, chamber of commerce, employee groups", "intro": "Iowans spend much of their week at work. When employers make it easy to move during the day, they build a healthier, more engaged workforce and a stronger community at the same time.", "ideas": ["Walking meetings and groups", "Two-minute anchors", "Break room pledge board", "Team challenge"], "icon": "briefcase"},
+  {"name": "Schools", "file": "files/setting-01-schools.pdf", "who": "Principal, PE teacher, school nurse, wellness committee, PTO", "intro": "Schools reach nearly every young Iowan, every day, along with their families and staff. When movement is built into the school day, children learn active habits that last a lifetime, and the whole school community feels the benefit.", "ideas": ["Movement breaks", "Pledge wall", "Family walk night", "Stair and hallway signs"], "icon": "school"},
+  {"name": "Worksites", "file": "files/setting-02-worksites.pdf", "who": "HR or wellness lead, supervisors, chamber of commerce, employee groups", "intro": "Iowans spend much of their week at work. When employers make it easy to move during the day, they build a healthier, more engaged workforce and a stronger community at the same time.", "ideas": ["Walking meetings and groups", "Two-minute anchors", "Break room pledge wall", "Team challenge"], "icon": "briefcase"},
   {"name": "Congregations", "file": "files/setting-03-congregations.pdf", "who": "Pastor or faith leader, health ministry, youth and adult group leaders", "intro": "Faith communities bring people of all ages together around shared values and care for one another. That trust makes congregations a natural place to support healthy, active living for the whole family.", "ideas": ["Walk after worship", "Health ministry focus", "Family activity day", "Bulletin and newsletter"], "icon": "heart"},
-  {"name": "Libraries", "file": "files/setting-04-libraries.pdf", "who": "Library director, youth and adult services staff, Friends of the Library", "intro": "Public libraries are trusted, welcoming community hubs open to everyone. They already host programs for every age, which makes them a natural home for visible, low-cost ways to move.", "ideas": ["Pledge board display", "Story walk or move-along story time", "Walking club", "Resource table"], "icon": "book"},
+  {"name": "Libraries", "file": "files/setting-04-libraries.pdf", "who": "Library director, youth and adult services staff, Friends of the Library", "intro": "Public libraries are trusted, welcoming community hubs open to everyone. They already host programs for every age, which makes them a natural home for visible, low-cost ways to move.", "ideas": ["Pledge wall display", "Story walk or move-along story time", "Walking club", "Resource table"], "icon": "book"},
   {"name": "Senior Centers", "file": "files/setting-05-senior-centers.pdf", "who": "Center director, activity coordinator, Area Agency on Aging, meal site staff", "intro": "Senior centers support older Iowans with meals, activities and connection. Staying active helps older adults keep their independence, prevent falls and enjoy everyday life, and the center is a place where they already gather.", "ideas": ["Balance and strength breaks", "Walk With Ease group", "Walking buddies", "Activity calendar"], "icon": "sun"}
+];
+/* ===== EDIT HERE: the organization guide, its picture and the email for each setting (same order as SECTORS).
+   The email text matches page 2 of each outreach PDF. ===== */
+const SHARE = [
+ {
+  "guideName": "School Guide",
+  "guide": "/organizations/files/school-guide.pdf",
+  "guideImg": "assets/guide-school.webp",
+  "subject": "Free ways to keep students and families active at [School Name]",
+  "email": "<p>Dear [Name],</p><p>Thank you for all you do for students, families and staff at [School Name]. Schools reach nearly every young Iowan every day, so I’d love for you to join Move Your Way Iowa. It’s a statewide effort to help people find fun, realistic ways to stay active.</p><p>Our team made a free, two-page guide for schools. Take a look to see what taking part involves: <a href=\"https://moveyourwayia.org/organizations/files/school-guide.pdf\">School Guide (PDF)</a>. It has three quick ways to start, with little prep for busy teachers:</p><ul><li><strong>Pledge wall:</strong> Fill a hallway with ways students like to move. The team sends a custom poster and pledge cards, ready to print.</li><li><strong>Fact sheets:</strong> Share tips for kids, teens and adults in class, in the gym or in family newsletters.</li><li><strong>Free program:</strong> Support staff with Walk With Ease, a 6-week online walking program for adults.</li></ul><p>If you’d like to take part, fill out this <a href=\"https://app.smartsheet.com/b/form/01a18d860faa76158645570ff987719d\">simple online form</a>. The Move Your Way Iowa team will follow up with ideas and support. You can also make a pledge for [School Name] at <a href=\"https://moveyourwayia.org\">MoveYourWayIA.org</a>. It’s all free.</p><p>Would you or someone on your wellness team have 10 to 15 minutes next week for a call or quick visit? I can bring sample materials and hear about events coming up at [School Name].</p><p>Thank you again for all you do for our students and community.</p><p>Warm regards,<br>[Your name], [your role or county group]<br>[Phone] | [Email]</p>"
+ },
+ {
+  "guideName": "Worksite Guide",
+  "guide": "/organizations/files/worksite-guide.pdf",
+  "guideImg": "assets/guide-worksite.webp",
+  "subject": "Free employee wellness program for [Company Name]",
+  "email": "<p>Dear [Name],</p><p>Thank you for all you do for your team and for [County Name]. Iowans spend so much of their week at work, and employers can help people feel energized and healthy. I’d love for [Company Name] to join Move Your Way Iowa, a statewide effort to help people fit activity into busy days.</p><p>Our team made a free, two-page guide for worksites. Take a look to see what taking part involves: <a href=\"https://moveyourwayia.org/organizations/files/worksite-guide.pdf\">Worksite Guide (PDF)</a>. It has everything you need to get started, for office and shift workers alike:</p><ul><li><strong>Free program:</strong> Walk With Ease is a 6-week online walking program. Employees go at their own pace.</li><li><strong>Ready to launch:</strong> You get a simple plan, a flyer and a message to send to employees.</li><li><strong>Pledge wall:</strong> The team sends a custom poster and pledge cards, ready to print for your break room.</li></ul><p>Want the short version? Here’s a <a href=\"https://moveyourwayia.org/organizations/files/worksite-walk-with-ease-flyer.pdf\">one-page flyer (PDF)</a>.</p><p>If you’d like to take part, fill out this <a href=\"https://app.smartsheet.com/b/form/01a18d860faa76158645570ff987719d\">simple online form</a>. The Move Your Way Iowa team will follow up with ideas and support. You can also make a pledge for [Company Name] at <a href=\"https://moveyourwayia.org\">MoveYourWayIA.org</a>. It’s all free.</p><p>Would you have 10 to 15 minutes next week for a call or quick visit? I can share sample materials and learn what would best support your team.</p><p>Thank you again for investing in your employees and our community.</p><p>Warm regards,<br>[Your name], [your role or county group]<br>[Phone] | [Email]</p>"
+ },
+ {
+  "guideName": "Congregation Guide",
+  "guide": "/organizations/files/congregation-guide.pdf",
+  "guideImg": "assets/guide-congregation.webp",
+  "subject": "Supporting health and fellowship at [Congregation Name]",
+  "email": "<p>Dear [Name],</p><p>Thank you for the care and connection [Congregation Name] brings to people across [County Name]. Faith communities bring every generation together, so I’d love for you to join Move Your Way Iowa. It’s a statewide effort to help people find simple, enjoyable ways to stay active.</p><p>Our team made a free, two-page guide for congregations. Take a look to see what taking part involves: <a href=\"https://moveyourwayia.org/organizations/files/congregation-guide.pdf\">Congregation Guide (PDF)</a>. It has three quick ways to start that fit into gatherings you already hold:</p><ul><li><strong>Pledge wall:</strong> Invite every generation to share how they’ll move. The team sends a custom poster and pledge cards, ready to print.</li><li><strong>Fact sheets:</strong> Set out simple, trusted tips at coffee hour or link to them in your bulletin.</li><li><strong>Free program:</strong> Invite members and staff to join Walk With Ease, a 6-week online walking program for adults.</li></ul><p>If you’d like to take part, fill out this <a href=\"https://app.smartsheet.com/b/form/01a18d860faa76158645570ff987719d\">simple online form</a>. The Move Your Way Iowa team will follow up with ideas and support. You can also make a pledge for [Congregation Name] at <a href=\"https://moveyourwayia.org\">MoveYourWayIA.org</a>. It’s all free.</p><p>Would you or someone from your health ministry have 10 to 15 minutes next week for a call or quick visit? I can share sample materials and answer questions.</p><p>Thank you again for all you do to strengthen our community.</p><p>Warm regards,<br>[Your name], [your role or county group]<br>[Phone] | [Email]</p>"
+ },
+ {
+  "guideName": "Library Guide",
+  "guide": "/organizations/files/library-guide.pdf",
+  "guideImg": "assets/guide-library.webp",
+  "subject": "Free active-living resources for [Library Name]",
+  "email": "<p>Dear [Name],</p><p>Thank you for making [Library Name] such a welcoming place for people across [County Name]. Libraries connect every age with helpful resources, so I’d love for you to join Move Your Way Iowa. It’s a statewide effort to help people find fun, realistic ways to stay active.</p><p>Our team made a free, two-page guide for libraries. Take a look to see what taking part involves: <a href=\"https://moveyourwayia.org/organizations/files/library-guide.pdf\">Library Guide (PDF)</a>. It has three quick ways to start that fit the displays and programs you already run:</p><ul><li><strong>Pledge wall:</strong> Invite patrons to share how they’ll move this week. The team sends a custom poster and pledge cards, ready to print.</li><li><strong>Fact sheets:</strong> Set out or link to free tips for every age.</li><li><strong>Free program:</strong> Help adults join Walk With Ease, a 6-week online walking program.</li></ul><p>If you’d like to take part, fill out this <a href=\"https://app.smartsheet.com/b/form/01a18d860faa76158645570ff987719d\">simple online form</a>. The Move Your Way Iowa team will follow up with ideas and support. You can also make a pledge for [Library Name] at <a href=\"https://moveyourwayia.org\">MoveYourWayIA.org</a>. It’s all free.</p><p>Would you have 10 to 15 minutes next week for a call or quick visit? I can drop off sample materials and hear about upcoming programs at [Library Name].</p><p>Thank you for all you do to enrich our community.</p><p>Warm regards,<br>[Your name], [your role or county group]<br>[Phone] | [Email]</p>"
+ },
+ {
+  "guideName": "Senior Center Guide",
+  "guide": "/organizations/files/senior-center-guide.pdf",
+  "guideImg": "assets/guide-senior-center.webp",
+  "subject": "Free ways to help members stay active at [Senior Center Name]",
+  "email": "<p>Dear [Name],</p><p>Thank you for all you do to keep older adults in [County Name] active and connected. Senior centers bring people together, so I’d love for you to join Move Your Way Iowa. It’s a statewide effort to help people find simple, enjoyable ways to stay active.</p><p>Our team made a free, two-page guide for senior centers. Take a look to see what taking part involves: <a href=\"https://moveyourwayia.org/organizations/files/senior-center-guide.pdf\">Senior Center Guide (PDF)</a>. It has three quick ways to start, with little work for your staff:</p><ul><li><strong>Pledge wall:</strong> Invite members to share how they like to move. The team sends a custom poster and pledge cards, ready to print.</li><li><strong>Fact sheets:</strong> Share easy tips on daily activity, strength and balance at meals or the front desk.</li><li><strong>Free program:</strong> Members can start Walk With Ease any time. It’s a 6-week online walking program they do at their own pace.</li></ul><p>If you’d like to take part, fill out this <a href=\"https://app.smartsheet.com/b/form/01a18d860faa76158645570ff987719d\">simple online form</a>. The Move Your Way Iowa team will follow up with ideas and support. You can also make a pledge for [Senior Center Name] at <a href=\"https://moveyourwayia.org\">MoveYourWayIA.org</a>. It’s all free.</p><p>Would you have 10 to 15 minutes next week for a call or quick visit? I can share sample materials and learn what would best serve your members.</p><p>Thank you again for your leadership in our community.</p><p>Warm regards,<br>[Your name], [your role or county group]<br>[Phone] | [Email]</p>"
+ }
 ];
 const COLORS = ["--c1","--c2","--c3","--c4","--c5"]; // each color used twice: 1-5, then 6-10
 
@@ -259,7 +324,7 @@ SECTORS.forEach((s,i)=>{
 });
 
 function open(i){
-  const s = SECTORS[i], col = `var(${COLORS[i%5]})`;
+  const s = SECTORS[i], t = SHARE[i], col = `var(${COLORS[i%5]})`;
   [...grid.children].forEach((el,j)=>el.setAttribute('aria-expanded', j===i ? 'true':'false'));
   detail.style.setProperty('--col',col);
   detail.innerHTML = `
@@ -267,12 +332,41 @@ function open(i){
     <div class="top"><span class="dot">${svg(s.icon)}</span>
       <div><div class="meta">Setting ${i+1} of 5 · Key contacts: ${s.who}</div><h3>${s.name}</h3></div></div>
     <p>${s.intro}</p><p class="meta" style="margin-top:-6px"><strong>First ideas:</strong> ${s.ideas.join(" · ")}</p>
-    <p style="margin:4px 0 14px"><a class="btn ghost" href="${s.file}" target="_blank" rel="noopener">Open the ${s.name} outreach guide (PDF)</a></p>
-    <a class="btn primary" href="${TRAINING_LINK}" data-train>Request Ambassador Training</a>
-    <a class="btn ghost" href="https://iastate.givepulse.com/group/2031736-move-your-way-iowa" target="_blank" rel="noopener">Join on GivePulse</a>`;
+    <div class="tools">
+      <a href="${t.guide}" target="_blank" rel="noopener"><img src="${t.guideImg}" width="760" height="781" alt="Picture of the two-page ${t.guideName}. Opens the PDF."></a>
+      <div>
+        <h4>Share the ${t.guideName}</h4>
+        <p>This two-page guide shows the organization what taking part looks like and how to start. Download it, or copy the email, which already links to it.</p>
+        <div class="btns"><a class="btn primary" href="${t.guide}" download>Download the ${t.guideName}</a><button type="button" class="btn primary" data-copy>Copy this email</button><a class="btn ghost" href="${s.file}" target="_blank" rel="noopener">Open your outreach tips (PDF)</a></div>
+        <p class="copied" role="status"></p>
+      </div>
+    </div>
+    <details class="mail"><summary>Preview the email</summary><div class="body"><p><strong>Subject:</strong> ${t.subject}</p><div data-mail>${t.email}</div></div></details>
+    <div class="btns"><a class="btn ghost" href="${TRAINING_LINK}" data-train>Request Ambassador Training</a>
+    <a class="btn ghost" href="https://iastate.givepulse.com/group/2031736-move-your-way-iowa" target="_blank" rel="noopener">Join on GivePulse</a></div>`;
+  detail.querySelector('[data-copy]').addEventListener('click',()=>copyEmail(t));
   detail.classList.add('open');
   history.replaceState(null,'',`#setting-${i+1}`);
   detail.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+// Copies the email with its links intact, so it can be pasted into Outlook, Gmail and so on.
+async function copyEmail(t){
+  const msg = detail.querySelector('.copied'), box = detail.querySelector('.mail'), mail = detail.querySelector('[data-mail]');
+  let ok = false;
+  try{
+    const tmp = document.createElement('div'); tmp.innerHTML = t.email;
+    tmp.querySelectorAll('a').forEach(a=>{ if(a.textContent!==a.href) a.append(` (${a.href})`); });
+    tmp.querySelectorAll('br').forEach(b=>b.replaceWith('\n')); tmp.querySelectorAll('li').forEach(l=>{ l.prepend('• '); l.append('\n'); });
+    const plain = [...tmp.children].map(e=>e.textContent.trim()).join('\n\n');
+    await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([t.email],{type:'text/html'}),'text/plain':new Blob([plain],{type:'text/plain'})})]);
+    ok = true;
+  }catch(e){
+    box.open = true;
+    const r = document.createRange(); r.selectNodeContents(mail);
+    const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    try{ ok = document.execCommand('copy'); }catch(_){}
+  }
+  msg.textContent = ok ? `Copied! Paste it into your email and fill in the [brackets]. Subject: ${t.subject}` : 'The email is selected below. Copy it, then paste it into your message.';
 }
 function closeDetail(){
   detail.classList.remove('open');
